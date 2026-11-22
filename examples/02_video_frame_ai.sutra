@@ -1,0 +1,20 @@
+// Example 2: Video AI Pipeline — Create Video, Extract Frames as Tensor & Analyze
+laao "vision"
+laao "video"
+laao "ai"
+
+dikhao "=== Sutra Video AI Pipeline ==="
+
+// Create 4 frames (gradient + circle + checker + flipped)
+mano f1 = vision.graphic_banao(32, 32, pattern="gradient").to_list()[0]
+mano f2 = vision.graphic_banao(32, 32, pattern="circle").to_list()[0]
+mano f3 = vision.graphic_banao(32, 32, pattern="checker").to_list()[0]
+mano f4 = vision.photo_badlo(vision.graphic_banao(32, 32, pattern="gradient"), flip_h=sahi).to_list()[0]
+
+mano frame_batch = ai.tensor([f1, f2, f3, f4])
+mano vid_path = video.frames_se_video(frame_batch, "demo_ai_video.mp4", fps=4)
+dikhao "Video saved at:", vid_path
+
+// Extract frames back as a 4D Tensor (N, C, H, W)
+mano extracted = video.video_se_frames(vid_path, max_frames=4, size=[16, 16])
+dikhao "Extracted Video Tensor Shape:", extracted.shape

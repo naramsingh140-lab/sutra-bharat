@@ -1,0 +1,28 @@
+// Sutra v3: Sabhi Mandatory Libraries aur Error Handling (koshish / pakdo)
+
+laao "samay"
+laao "bhasha"
+laao "file"
+
+mano shuru = samay.timer_shuru()
+aaj ki tareekh aur samay dikhao
+
+// 1. Safe Error Handling
+koshish:
+    mano galat_file = file.file_padho("ye_file_nahi_hai.txt")
+pakdo err:
+    dikhao "Error surakshit pakda gaya:", err
+
+// 2. ML + Chart
+file "houses.csv" se data lo aur target "price_lakhs" rakho
+model "ghar" ko data par sikhao
+chart "ghar_loss.png" par training ka graph banao
+
+// 3. Text & Sentiment AI
+text "Sutra language bahut badhiya aur accha kaam karti hai" ka sentiment batao
+
+// 4. Audio AI (Awaz + Spectrogram)
+awaz "demo_awaz.wav" banao
+awaz "demo_awaz.wav" se data nikalo
+
+dikhao "Kul samay (seconds):", samay.timer_band(shuru)

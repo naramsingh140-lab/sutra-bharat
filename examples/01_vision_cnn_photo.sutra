@@ -1,0 +1,42 @@
+// Example 1: Photo & Graphics AI — 2D CNN Image Classification (Zero curly braces!)
+laao "ai"
+laao "vision"
+laao "data"
+
+dikhao "=== Sutra Vision CNN: Photo & Graphic Classification ==="
+dikhao "Hardware Info:", ai.gpu_check()
+
+// 1. Create synthetic graphics (16x16 RGB) and save sample photos
+mano img_circle = vision.graphic_banao(16, 16, pattern="circle")
+mano img_checker = vision.graphic_banao(16, 16, pattern="checker")
+vision.photo_bachao(img_circle, "sample_circle.png")
+vision.photo_bachao(img_checker, "sample_checker.png")
+
+// 2. Load photos back as normalized Tensors
+mano p1 = vision.photo_lo("sample_circle.png")
+mano p2 = vision.photo_lo("sample_checker.png")
+
+// Batch of 2 images: [Circle, Checker] -> shape (2, 3, 16, 16)
+mano X_list = [p1.to_list()[0], p2.to_list()[0]]
+mano X = ai.tensor(X_list)
+mano y = data.one_hot([0, 1], 2)
+
+// 3. Build a real 2D Convolutional Neural Network
+mano cnn = ai.model_banao([
+    ai.Conv2d(3, 4, kernel_size=3, stride=1, padding=1),
+    ai.ReLU(),
+    ai.MaxPool2d(2, 2),
+    ai.Flatten(),
+    ai.Linear(256, 2)
+])
+
+ai.train_karo(cnn, X, y, epochs=60, lr=0.02, loss="cross_entropy", optimizer="adam", log_every=20)
+
+mano preds = ai.andaaza(cnn, X)
+mano acc = ai.sachai(preds, y)
+dikhao "Vision CNN Accuracy:", acc * 100, "%"
+
+agar acc == 1.0:
+    dikhao "Badhiya! Vision CNN ne Circle aur Checker photo pehchan liya."
+warna:
+    dikhao "Aur training ki zaroorat hai."

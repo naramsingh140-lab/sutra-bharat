@@ -1,0 +1,42 @@
+name: Build Full-Power Sutra Executables (Windows .exe, Linux, macOS)
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build-full-binary:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: sutra-windows-x86_64.exe
+            bin_path: dist/sutra.exe
+          - os: ubuntu-latest
+            artifact: sutra-linux-x86_64
+            bin_path: dist/sutra
+          - os: macos-latest
+            artifact: sutra-macos
+            bin_path: dist/sutra
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies & PyInstaller
+        run: |
+          python -m pip install --upgrade pip pyinstaller
+          python -m pip install .
+          python -m pip install opencv-python
+      - name: Build Full-Power Standalone Executable
+        run: |
+          pyinstaller --noconfirm --onefile --name sutra --collect-all sutra --collect-all numpy --collect-all matplotlib --collect-all openpyxl --collect-all pypdf --collect-all bs4 --collect-all PIL sutra.py
+      - name: Verify Binary
+        run: |
+          ./${{ matrix.bin_path }} --version
+          ./${{ matrix.bin_path }} -c "dikhao(rupaye(125000), shabdon_mein(74))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.bin_path }}

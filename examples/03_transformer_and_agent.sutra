@@ -1,0 +1,21 @@
+// Example 3: Self-Attention Transformer Layer, Custom Library Import & AI Agent
+laao "ai"
+laao "llm"
+laao "meri_lib.sutra" jaise lib
+
+dikhao "=== Sutra Transformer Attention & AI Agent ==="
+
+// 1. Self-Attention block on sequence tensor (3 tokens, 4 dims)
+mano seq = ai.tensor([[1.0, 0.2, 0.5, 0.1], [0.3, 0.9, 0.1, 0.4], [0.2, 0.4, 0.8, 0.7]], grad=sahi)
+mano attn = ai.SelfAttention(4)
+mano attn_out = attn.forward(seq)
+dikhao "Self-Attention Output Shape:", attn_out.shape
+
+// 2. Custom library + AI Agent
+mano tools = {"hisaab": lib.hisaab_lagao, "shreni": lib.shreni_batao}
+mano sahayak = llm.agent_banao("VyaparSahayak", "Aap ek vinamra aur tezz AI sahayak hain.", tools)
+mano jawab = llm.agent_chalao(sahayak, "Customer ka hisaab aur shreni check karein", {"hisaab": 1000, "shreni": 85})
+
+dikhao "Tools Used:", jawab.tools_used
+dikhao "Tool Results:", jawab.tool_outputs
+dikhao "Agent Answer:", jawab.answer

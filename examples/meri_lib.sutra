@@ -1,0 +1,13 @@
+// Custom User Library in Sutra (clean Hinglish without brackets!)
+
+kaam hisaab_lagao(rakam):
+    mano kul = rakam * 1.18
+    wapas "GST sahit kul rakam: " + shabd(round(kul, 2))
+
+kaam shreni_batao(ank):
+    agar ank >= 80:
+        wapas "Uttam (Grade A)"
+    nahi to ank >= 50:
+        wapas "Madhyam (Grade B)"
+    warna:
+        wapas "Sudhar ki zaroorat"

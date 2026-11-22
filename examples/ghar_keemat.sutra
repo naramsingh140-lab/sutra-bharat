@@ -1,0 +1,8 @@
+// Bilkul aasan baat-cheet jaisa AI code: Ghar ki keemat ka andaaza!
+
+dikhao "Namaste! Aaj hum ghar ki keemat batane wala AI banayenge."
+
+file "houses.csv" se data lo aur target "price_lakhs" rakho
+model "ghar" ko data par sikhao
+model "ghar" se andaaza lagao [1500, 3, 4]
+model "ghar" ko "ghar_model.json" mein bachao

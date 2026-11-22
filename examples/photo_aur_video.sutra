@@ -1,0 +1,14 @@
+// Bina kisi mushkil code ke Photo aur Video AI!
+
+dikhao "Ab hum photo pehchanne wala Vision AI banayenge:"
+
+photo "gol.png" banao circle jaisa
+photo "chaukhat.png" banao checker jaisa
+photo "gol.png" aur "chaukhat.png" par vision sikhao
+photo "gol.png" ko pehchano
+
+dikhao "Ab video bana kar uske frames nikalte hain:"
+video "demo.mp4" banao
+video "demo.mp4" se frames nikalo
+
+ai se pucho "Vision aur Video AI ka nateeja kaisa raha"
